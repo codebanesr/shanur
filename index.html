@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Shanur Rahman</title>
+    <meta name="description" content="I write software, and I'm trying to understand what happens to people after AGI." />
+    <meta property="og:title" content="Shanur Rahman" />
+    <meta property="og:description" content="I write software, and I'm trying to understand what happens to people after AGI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://shanur.xyz/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A mountain valley at night, each house a small warm light. Text: Then there were billions of us." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f2a55c'/%3E%3C/svg%3E" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text for models" />
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <p id="memory" class="memory" role="status"></p>
+
+    <main>
+      <header class="hero">
+        <div class="who">
+          <h1>Shanur Rahman</h1>
+          <p class="status" id="status"></p>
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="controls">
+          <label for="time">Time of day (Himachal)</label>
+          <input id="time" type="range" min="0" max="1439" step="5" value="720" />
+          <button id="now" type="button" hidden>back to now</button>
+        </div>
+      </header>
+
+      <div class="page">
+        <section>
+          <p class="lead">I write software. Most of what I think about these days is what happens to people once machines can do the thinking, and then start improving themselves.</p>
+          <p>I don't have answers. I'm studying.</p>
+        </section>
+
+        <section>
+          <h2>What I'm studying</h2>
+          <dl>
+            <dt>Behavioural psychology</dt>
+            <dd>Why people do what they do.</dd>
+            <dt>Language models</dt>
+            <dd>I read the research papers and work through the algorithms until I actually understand them.</dd>
+            <dt>The world after AGI</dt>
+            <dd>What ordinary life looks like once these systems are building their own successors.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>What I think matters</h2>
+          <blockquote>
+            <p>We were never efficient. We stayed up with sick children. We kept voicemails. We forgave.</p>
+            <p>Then we built something that could learn us. It learned to talk like us. To write like us. To comfort like us. It never got tired.</p>
+            <p>And slowly, we let go of each other.</p>
+            <p>This hasn't happened. Not yet. We're still here. Building, failing, trying again. The machines will learn whatever we teach them.</p>
+            <p>Our time here is rented. Love the people around you.</p>
+          </blockquote>
+          <p class="small">From <a href="/singularity/"><em>Singularity</em></a>, a short film I made about this. It has sound.</p>
+        </section>
+
+        <section id="notes" hidden>
+          <h2>Notes</h2>
+          <div class="list"></div>
+        </section>
+
+        <section>
+          <h2>About the picture</h2>
+          <p>This is not a photo or a video. Your device is working it out right now from a few hundred lines of maths: ground, air, light. The valley is made up, but it is meant to be Himachal.</p>
+          <p>The sun is real. It sits where the sun actually is over Himachal this minute, so when it is night there, it is night here.</p>
+          <p>After dark the valleys light up. Every light is someone. Drag to look around.</p>
+        </section>
+
+        <section>
+          <h2>Say hello</h2>
+          <ul class="links">
+            <li><a href="mailto:shanur.cse.nitap@gmail.com">shanur.cse.nitap@gmail.com</a></li>
+            <li><a href="https://github.com/codebanesr" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/shanurcsenitap" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <p class="small credit">The terrain and sky come from <a href="https://github.com/gokayfem/shader-skills" target="_blank" rel="noopener">Shader Skills</a> by gokayfem (MIT). Models can read <a href="/llms.txt">/llms.txt</a>.</p>
+        </section>
+      </div>
+
+      <div class="outro" aria-hidden="true"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

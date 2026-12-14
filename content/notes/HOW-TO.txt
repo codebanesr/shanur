@@ -1,0 +1,11 @@
+Put one Markdown file per note in this folder, for example 2026-12-20-first-note.md
+
+  # The title
+  date: 2026-12-20
+
+  A paragraph. Leave a blank line between paragraphs.
+
+  ## A subheading
+  *italic*, **bold** and [links](https://example.com) work.
+
+The site shows a "Notes" section, newest first, as soon as one .md file exists here.

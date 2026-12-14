@@ -1,0 +1,120 @@
+:root {
+  --bg: #0b0b0c;
+  --ink: #e4e0d7;
+  --quiet: #918c82;
+  --line: #26252a;
+  --light: #f2a55c;
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+  --pad: clamp(22px, 6vw, 64px);
+  --vh: 1vh;
+}
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration-color: rgba(228, 224, 215, 0.35); text-underline-offset: 0.18em; transition: color 0.15s, text-decoration-color 0.15s; }
+a:hover { color: var(--light); text-decoration-color: var(--light); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--light); outline-offset: 4px; }
+
+#world {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh;
+  display: block; z-index: 0; background: #0b0b0c;
+  touch-action: pan-y; cursor: grab; image-rendering: auto;
+}
+#world:active { cursor: grabbing; }
+main { position: relative; z-index: 1; pointer-events: none; }
+main .page, main .controls { pointer-events: auto; }
+
+/* ---- first screen: the world, a name, and what time it is there ---- */
+.hero { position: relative; height: calc(var(--vh) * 100); }
+.who {
+  position: absolute; left: var(--pad); right: var(--pad);
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 64px);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.5);
+}
+h1 { font-weight: 400; font-size: clamp(38px, 10.5vw, 60px); line-height: 1.02; letter-spacing: -0.02em; }
+.status, .hint, .controls button, h2, .memory, time {
+  font-family: var(--mono); font-size: 12px; font-weight: 450; letter-spacing: 0.04em;
+}
+.status { margin-top: 12px; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.hint { margin-top: 4px; color: rgba(255, 255, 255, 0.72); }
+
+.controls {
+  position: absolute; left: var(--pad); right: var(--pad);
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 14px; height: 44px;
+}
+.controls label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.controls input { flex: 1; min-width: 0; height: 44px; -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize; }
+.controls input::-webkit-slider-runnable-track { height: 1px; background: rgba(255, 255, 255, 0.55); }
+.controls input::-moz-range-track { height: 1px; background: rgba(255, 255, 255, 0.55); }
+.controls input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--light); box-shadow: 0 0 16px rgba(242, 165, 92, 0.7); border: 0; }
+.controls input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--light); box-shadow: 0 0 16px rgba(242, 165, 92, 0.7); border: 0; }
+.controls button { background: none; border: 0; color: #fff; padding: 12px 0; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: 0.25em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
+
+.memory {
+  position: fixed; z-index: 3; transform: translate(-50%, -100%); max-width: 250px; text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: 17px; letter-spacing: 0; line-height: 1.3; color: #ffe9cf;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.9);
+  opacity: 0; transition: opacity 0.9s; pointer-events: none;
+}
+.memory.on { opacity: 1; transition: opacity 0.35s; }
+
+/* ---- the writing: a plain page that slides up over the world ---- */
+.page { position: relative; background: var(--bg); padding: 4px var(--pad) calc(var(--vh) * 10); }
+.page::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--vh) * 14);
+  background: linear-gradient(to bottom, rgba(11, 11, 12, 0), var(--bg)); pointer-events: none;
+}
+.page::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--vh) * 14);
+  background: linear-gradient(to top, rgba(11, 11, 12, 0), var(--bg)); pointer-events: none;
+}
+section { max-width: 34em; padding: clamp(34px, 6vh, 56px) 0; border-top: 1px solid var(--line); }
+section:first-child { border-top: 0; }
+section > * + * { margin-top: 0.9em; }
+h2 { color: var(--quiet); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 1.5em; }
+.lead { font-size: clamp(23px, 5.6vw, 29px); line-height: 1.32; letter-spacing: -0.008em; }
+.small { font-size: 15.5px; color: var(--quiet); }
+.credit { margin-top: 2.6em; }
+
+dt { font-size: 21px; margin-top: 1.05em; }
+dt:first-child { margin-top: 0; }
+dd { color: #b9b4aa; margin-top: 0.15em; }
+
+blockquote { border-left: 1px solid var(--light); padding-left: 1.1em; font-style: italic; font-size: 20.5px; line-height: 1.5; }
+blockquote p + p { margin-top: 0.85em; }
+
+.links { list-style: none; }
+.links a { display: inline-block; padding: 9px 0; font-size: 21px; overflow-wrap: anywhere; }
+
+#notes article + article { margin-top: 2.6em; }
+#notes h3 { font-weight: 400; font-size: 25px; line-height: 1.2; }
+#notes h4 { font-weight: 500; font-size: 19px; margin-top: 1.5em; }
+#notes time { display: block; color: var(--quiet); margin: 6px 0 14px; }
+#notes p + p { margin-top: 0.9em; }
+
+.outro { height: calc(var(--vh) * 82); }
+
+/* ---- wide screens: the page keeps to the left, the world stays in view on the right ---- */
+@media (min-width: 900px) {
+  body { font-size: 20px; }
+  .who { right: auto; bottom: 56px; left: 64px; }
+  h1 { font-size: 64px; }
+  .controls { position: fixed; left: auto; right: 48px; bottom: 28px; width: min(360px, 30vw); z-index: 2; }
+  .page { width: min(600px, 46vw); padding: 4px 64px 12vh; }
+  .outro { height: 0; }
+  .page::before, .page::after { display: none; }
+  .page { border-right: 1px solid var(--line); }
+}
+
+/* without WebGL it is just the page */
+html:not(.gl) .hero { height: auto; padding: 18vh 0 4vh; }
+html:not(.gl) .who { position: static; padding: 0 var(--pad); }
+html:not(.gl) .controls, html:not(.gl) .hint, html:not(.gl) .outro, html:not(.gl) .page::before, html:not(.gl) .page::after { display: none; }
+
+/* pages fade into one another instead of cutting */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.9s; }

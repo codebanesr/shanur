@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Singularity</title>
+    <meta name="description" content="A short film about the machines we're building, and what we might lose." />
+    <meta property="og:title" content="Singularity" />
+    <meta property="og:description" content="A short film about the machines we're building, and what we might lose." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://shanur.xyz/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A mountain valley at night, each house a small warm light. Text: Then there were billions of us." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f2a55c'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="stage">
+      <div class="title" data-line="intro">
+        <p class="eyebrow">a short film</p>
+        <h1>Singularity</h1>
+        <button class="begin busy" type="button" disabled>Loading</button>
+        <div class="meter" role="progressbar" aria-label="Drawing the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b></b></div>
+        <p class="eyebrow dim">two minutes twenty · with sound</p>
+        <p class="eyebrow dim rendering"></p>
+      </div>
+
+      <p class="line" data-line="a0">Every one of us began the same way.<em>One cell, dividing.</em></p>
+      <p class="line" data-line="a">Before we had names, we had a heartbeat.</p>
+      <p class="line" data-line="b">Then there were billions of us.</p>
+      <p class="line" data-line="b2">And everything we were lived in the threads between us.</p>
+      <p class="line" data-line="c">We crossed oceans in wooden boats.</p>
+      <p class="line" data-line="c3">We pressed our hands to cave walls, so someone would know we were here.</p>
+      <p class="line" data-line="c4">We walked on the moon.<em>And the first thing we did was call home.</em></p>
+      <p class="line" data-line="c2">We were never efficient.<em>We sat up all night with sick children.</em></p>
+      <p class="line" data-line="v">We kept old voicemails, just to hear a voice again.</p>
+      <p class="line" data-line="fg">We broke things, and we forgave each other.</p>
+
+      <p class="line cold" data-line="d">Then we built a machine<br />that could learn all of it.</p>
+      <p class="line token" data-line="t"></p>
+      <p class="line cold" data-line="e">It learned to talk like us.<em>To write like us. To comfort like us. And it never got tired.</em></p>
+      <p class="line cold" data-line="f">It was always there, so we stopped needing each other.<em>One thread at a time, we let go.</em></p>
+      <p class="line mark" data-line="sing"><b>Singularity</b>the point where everything we knew falls in<i>no light returns · no way back</i></p>
+
+      <p class="line end" data-line="g">In the end, it was quiet.<em>Everything still worked. Nothing needed us.</em></p>
+      <p class="line end" data-line="h">No small footsteps down the hall.</p>
+      <p class="line end" data-line="j">No one around the fire to tell stories to.<em>No one left to miss anyone.</em></p>
+
+      <p class="line" data-line="k">This hasn't happened.<em>Not yet.</em></p>
+      <p class="line" data-line="l">We're still here, together. Building, failing, trying again.</p>
+      <p class="line" data-line="l2">The machines will learn whatever we teach them.<em>Let's teach them this.</em></p>
+
+      <div class="line card" data-line="card">
+        <p class="pre">Our time here is rented.</p>
+        <p class="main">Love the people around you.</p>
+      </div>
+
+      <p class="buffering" role="status">drawing the next frames</p>
+      <p class="after">every light is someone · touch one<a href="/">shanur rahman →</a><a class="by" href="https://github.com/gokayfem/glsl-studies" target="_blank" rel="noopener">pictures built on GLSL Studies by Gökay Aydoğan · MIT</a></p>
+      <p class="tag mem touched" role="status"></p>
+    </div>
+
+    <div class="bar">
+      <button class="play" type="button" aria-label="Play the film">play</button>
+      <div class="track" role="slider" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="151" aria-valuenow="0" tabindex="0"><div class="fill"></div></div>
+      <button class="sound" type="button" aria-label="Toggle sound">sound on</button>
+      <a class="home" href="/">shanur rahman</a>
+    </div>
+
+    <script type="module" src="/src/film.js"></script>
+  </body>
+</html>

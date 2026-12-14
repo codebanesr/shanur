@@ -1,0 +1,19 @@
+{
+  "name": "shanur-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "shader": "python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py bundle shaders/world.glsl -o src/world.bundled.glsl && python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py bundle shaders/film.glsl -o src/film.bundled.glsl && python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py check src/world.bundled.glsl src/film.bundled.glsl --standalone",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1"
+  }
+}

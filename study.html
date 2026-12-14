@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>study viewer (dev only)</title>
+<style>html,body{margin:0;background:#111;color:#ccc;font:11px monospace}canvas{display:block;width:100vw;height:100vh}#log{position:fixed;left:4px;top:4px;white-space:pre;text-shadow:0 0 3px #000}</style></head>
+<body><canvas id="c"></canvas><div id="log"></div>
+<script type="module">
+// ?f=a.glsl,b.glsl&t=1.2,3,5,7&l=0&c=0  : up to four tiles. One file with several times, or several files.
+const q = new URLSearchParams(location.search);
+const files = (q.get('f') || '').split(',').filter(Boolean);
+const times = (q.get('t') || '1.2').split(',').map(Number);
+const L = +(q.get('l') || 0), C = +(q.get('c') || 0), O = +(q.get('o') || 0);
+const n = Math.max(files.length, times.length), cols = n > 1 ? 2 : 1, rows = n > 2 ? 2 : 1;
+const canvas = document.getElementById('c'), log = document.getElementById('log');
+const TW = +(q.get('w') || 640), TH = +(q.get('h') || 480);
+canvas.width = TW * cols; canvas.height = TH * rows;
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+const VERT = `#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}`;
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, TW, TH);
+const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+gl.bindVertexArray(gl.createVertexArray());
+const progs = {}; const out = [];
+for (let i = 0; i < n; i++) {
+  const f = files[Math.min(i, files.length - 1)], t = times[Math.min(i, times.length - 1)];
+  if (!progs[f]) {
+    const src = await (await fetch(f)).text();
+    const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) out.push(f + ': ' + gl.getShaderInfoLog(o)); return o; };
+    const p = gl.createProgram(); const t0 = performance.now();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, src)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) out.push(f + ' link: ' + gl.getProgramInfoLog(p));
+    progs[f] = p; out.push(`${f.split('/').pop()} ${(src.length / 1024) | 0}KB compile ${(performance.now() - t0) | 0}ms`);
+  }
+  const p = progs[f]; gl.useProgram(p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, TW, TH);
+  gl.uniform2f(gl.getUniformLocation(p, 'uResolution'), TW, TH);
+  gl.uniform1f(gl.getUniformLocation(p, 'uTime'), t);
+  gl.uniform1f(gl.getUniformLocation(p, 'uOpen'), O);
+  gl.uniform1i(gl.getUniformLocation(p, 'uLightMode'), L);
+  gl.uniform1i(gl.getUniformLocation(p, 'uCamMode'), C);
+  const t1 = performance.now(); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  out.push(`  t=${t} draw ${(performance.now() - t1) | 0}ms`);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fbo); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+  const x = (i % cols) * TW, y = (rows - 1 - ((i / cols) | 0)) * TH;
+  gl.blitFramebuffer(0, 0, TW, TH, x, y, x + TW, y + TH, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+}
+log.textContent = out.join('\n'); window.__log = out;
+</script></body></html>
