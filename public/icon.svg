@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- One lit window on a dark hillside: the valley from the Singularity film. -->
-  <defs>
-    <clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath>
-    <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4.5"/></filter>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="#353046"/>
-    <path d="M0 36 L22 27 L46 10 L64 22 V64 H0 Z" fill="#0b0b0c"/>
-    <circle cx="27" cy="44" r="9" fill="#f2a55c" opacity="0.55" filter="url(#soft)"/>
-    <circle cx="27" cy="44" r="5.5" fill="#f2a55c"/>  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a72"/><stop offset="1" stop-color="#0d0a2b"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="24" y1="44" x2="56" y2="16"><stop offset="0" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffc857"/></linearGradient><clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#t)"><rect width="64" height="64" fill="url(#bg)"/><path d="M26.63 38.54 C35.16 29.11 41.28 16.00 56.00 16.00" fill="none" stroke="url(#f)" stroke-width="8" stroke-linecap="round"/><path d="M8.00 48.00 C16.28 48.00 21.84 43.85 26.63 38.54" fill="none" stroke="#b9b4e6" stroke-width="8" stroke-linecap="round"/><circle cx="26.63" cy="38.54" r="8" fill="#fff"/></g></svg>
