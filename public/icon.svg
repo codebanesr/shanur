@@ -1,25 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- One lit window on a dark hillside: the valley from the Singularity film. -->
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1c1722"/>
-      <stop offset="0.7" stop-color="#36221f"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="0.5" cy="0.4" r="0.62">
-      <stop offset="0" stop-color="#ffe6b8"/>
-      <stop offset="0.5" stop-color="#f7b66b"/>
-      <stop offset="1" stop-color="#e5823f"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0.35" stop-color="#f2a55c" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#f2a55c" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+    <clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath>
+    <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4.5"/></filter>
   </defs>
   <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="url(#sky)"/>
-    <circle cx="32" cy="34" r="30" fill="url(#glow)"/>
-    <circle cx="32" cy="34" r="17" fill="url(#sun)"/>
-    <path d="M0 47 L14 37 L24 43 L36 32 L50 43 L64 36 V64 H0 Z" fill="#4a3438"/>
-    <path d="M0 55 L16 46 L30 52 L46 44 L64 53 V64 H0 Z" fill="#0b0b0c"/>
-  </g>
+    <rect width="64" height="64" fill="#353046"/>
+    <path d="M0 36 L22 27 L46 10 L64 22 V64 H0 Z" fill="#0b0b0c"/>
+    <circle cx="27" cy="44" r="9" fill="#f2a55c" opacity="0.55" filter="url(#soft)"/>
+    <circle cx="27" cy="44" r="5.5" fill="#f2a55c"/>  </g>
 </svg>
