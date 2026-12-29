@@ -4,16 +4,18 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "shader": "python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py bundle shaders/world.glsl -o src/world.bundled.glsl && python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py bundle shaders/film.glsl -o src/film.bundled.glsl && python3 vendor/shader-skills/skills/shader-art-coding/scripts/glsl_tools.py check src/world.bundled.glsl src/film.bundled.glsl --standalone",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "family": "node family/seal.mjs",
+    "film": "node film/render.mjs --out build/film --missing && node film/render.mjs --out build/film-tall --size 1080x1920 --missing && node film/encode.mjs",
+    "night": "node film/night.mjs && node film/lights.mjs"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.1",
     "vite": "^7.0.0"
   },
   "dependencies": {
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1"
+    "@fontsource-variable/figtree": "^6.0.0"
   }
 }

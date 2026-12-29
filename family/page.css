@@ -1,0 +1,34 @@
+:root { --ink: #1b2233; --soft: #56607a; --sky: #e9edf3; --pad: clamp(20px, 6vw, 96px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--sky); color: var(--ink); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 20px; font-weight: 450; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid #b4602a; outline-offset: 4px; border-radius: 4px; }
+.closed { min-height: 100svh; display: grid; place-items: center; text-align: center; max-width: 24em; margin: auto; padding: 24px; font-size: 22px; text-wrap: balance; }
+
+header { min-height: 86svh; display: grid; align-items: end; color: #fff; padding: 56px var(--pad); background: linear-gradient(rgb(16 22 40 / 0) 35%, rgb(16 22 40 / .62)), url('/night/wide/79.avif') 40% 40% / cover; }
+header.with-photo { grid-template-columns: 1fr minmax(260px, 34vw); gap: clamp(28px, 6vw, 96px); }
+header img { width: 100%; max-height: 70svh; object-fit: cover; border-radius: 14px; }
+h1 { font-size: clamp(50px, 8.4vw, 132px); font-weight: 560; line-height: .94; letter-spacing: -.035em; }
+header p { margin-top: 18px; font-size: clamp(21px, 2vw, 28px); }
+header button { font: inherit; font-size: 17px; font-weight: 600; margin-top: 24px; padding: 13px 20px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
+section { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(20px, 5vw, 88px); padding: clamp(56px, 10vh, 110px) var(--pad) 0; }
+section:last-child { padding-bottom: clamp(72px, 14vh, 140px); }
+h2 { font-size: clamp(30px, 3.4vw, 50px); font-weight: 560; line-height: 1.06; letter-spacing: -.024em; text-wrap: balance; }
+section div { max-width: 34em; display: grid; gap: 16px; }
+dl { display: grid; grid-template-columns: 8em 1fr; gap: 12px 24px; }
+dt { color: var(--soft); }
+dd { font-weight: 540; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; padding: clamp(56px, 10vh, 110px) var(--pad) 0; }
+.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+@media (max-width: 760px) { header.with-photo, section { grid-template-columns: 1fr; } header { min-height: 92svh; background-image: linear-gradient(rgb(16 22 40 / 0) 35%, rgb(16 22 40 / .62)), url('/night/tall/79.avif'); } dl { grid-template-columns: 6.5em 1fr; } }
+
+/* families pass these around as a PDF, so it prints as a clean page or two */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  header { min-height: 0; padding: 0 0 12pt; color: var(--ink); background: none; }
+  header button { display: none; }
+  h1 { font-size: 30pt; } h2 { font-size: 15pt; } header p { font-size: 13pt; margin-top: 6pt; }
+  header img { max-height: 70mm; }
+  section, .photos { padding: 14pt 0 0; break-inside: avoid; }
+  section { grid-template-columns: 4fr 9fr; gap: 14pt; } section div { gap: 6pt; } dl { gap: 4pt 12pt; }
+}

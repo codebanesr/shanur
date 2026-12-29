@@ -4,94 +4,97 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Shanur Rahman</title>
-    <meta name="description" content="I write software, and I'm trying to understand what happens to people after AGI." />
+    <meta name="description" content="Problem solver. The one I can’t put down is what happens to people once machines can do the thinking." />
     <meta property="og:title" content="Shanur Rahman" />
-    <meta property="og:description" content="I write software, and I'm trying to understand what happens to people after AGI." />
+    <meta property="og:description" content="Problem solver. The one I can’t put down is what happens to people once machines can do the thinking." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shanur.xyz/" />
     <meta property="og:image" content="https://shanur.xyz/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A mountain valley at night, each house a small warm light. Text: Then there were billions of us." />
+    <meta property="og:image:alt" content="A mountain valley after dark, with hundreds of small lit windows." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#10141f" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text for models" />
+    <link rel="preload" as="image" href="/night/wide/00.avif" media="(orientation: landscape)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/night/tall/00.avif" media="(orientation: portrait)" fetchpriority="high" />
   </head>
   <body>
-    <canvas id="world" aria-hidden="true"></canvas>
-    <p id="memory" class="memory" role="status"></p>
+    <a class="skip" href="#thinking">Skip to the words</a>
+    <div class="sky" aria-hidden="true"><canvas id="night"></canvas><i class="veil"></i></div>
 
-    <main>
-      <header class="hero">
-        <div class="who">
-          <h1>Shanur Rahman</h1>
-          <p class="status" id="status"></p>
-          <p class="hint" id="hint"></p>
+    <header class="top">
+      <a href="#top" class="me">Shanur Rahman</a>
+      <nav aria-label="Main"><a href="#film">Film</a><a href="#made">Things I’ve made</a><a href="#hello">Say hello</a></nav>
+    </header>
+
+    <main id="top">
+      <section class="opening" data-t="0" data-veil="0">
+        <h1>Shanur Rahman</h1>
+        <p>I like problems. The one I can’t put down is what happens to people once machines can do the thinking.</p>
+        <p class="go"><a class="button" href="#film">See the film I made about it</a> <a href="#hello">Say hello</a></p>
+      </section>
+
+      <section class="thinking" id="thinking" data-t="0.45" data-veil="0.42">
+        <h2>I don’t have answers. I’m studying.</h2>
+        <div>
+          <p>I read behavioural psychology, to understand why people do what they do.</p>
+          <p>I read the papers behind language models, and work through the algorithms until I actually understand them.</p>
+          <p>And I try to picture ordinary life after AGI. Who we’ll call when something good happens. Who’ll notice when we don’t.</p>
         </div>
-        <div class="controls">
-          <label for="time">Time of day (Himachal)</label>
-          <input id="time" type="range" min="0" max="1439" step="5" value="720" />
-          <button id="now" type="button" hidden>back to now</button>
+      </section>
+
+      <section class="lights" data-t="1" data-veil="0">
+        <h2>Every light is someone.</h2>
+        <p>Touch one. <button class="another" type="button">Or show me one</button></p>
+      </section>
+
+      <section class="film" data-t="1" data-t-end="2" data-veil="0">
+        <i class="arrive" id="film"></i>
+        <div class="hold">
+          <h2>Singularity</h2>
+          <p>A short film I made about a lit window, a voicemail, and the machine that learned it.</p>
+          <p class="go"><a class="button" href="/singularity/">Watch the film</a> <span>2 min 20 s, with sound</span></p>
         </div>
-      </header>
+      </section>
 
-      <div class="page">
-        <section>
-          <p class="lead">I write software. Most of what I think about these days is what happens to people once machines can do the thinking, and then start improving themselves.</p>
-          <p>I don't have answers. I'm studying.</p>
-        </section>
+      <section class="matters" data-t="2.25" data-veil="0.15">
+        <h2>We were never efficient.</h2>
+        <div>
+          <p>We stayed up with sick children. We kept voicemails. We forgave.</p>
+          <p>Whatever we build next will learn from us. I’d like it to learn that.</p>
+        </div>
+      </section>
 
-        <section>
-          <h2>What I'm studying</h2>
-          <dl>
-            <dt>Behavioural psychology</dt>
-            <dd>Why people do what they do.</dd>
-            <dt>Language models</dt>
-            <dd>I read the research papers and work through the algorithms until I actually understand them.</dd>
-            <dt>The world after AGI</dt>
-            <dd>What ordinary life looks like once these systems are building their own successors.</dd>
-          </dl>
-        </section>
+      <section class="made" id="made" data-t="2.4" data-veil="0.55">
+        <h2>Things I’ve made, or helped make</h2>
+        <ul>
+          <li><h3><a href="https://github.com/opencx-labs/OpenChat" target="_blank" rel="noopener">OpenChat</a></h3><p>For making your own chatbot. 5,213 people have starred it on GitHub.</p></li>
+          <li><h3>Copilot</h3><p>A helper you can put inside your own app. It used to be called OpenCopilot.</p></li>
+          <li><h3><a href="https://github.com/iris-networks/terminator" target="_blank" rel="noopener">Terminator</a></h3><p>It uses a browser and runs code for you, on your own machine.</p></li>
+          <li><h3>This valley</h3><p>Every picture here is worked out from maths: ground, air, light. The place is made up, but it’s meant to be Himachal.</p></li>
+        </ul>
+      </section>
 
-        <section>
-          <h2>What I think matters</h2>
-          <blockquote>
-            <p>We were never efficient. We stayed up with sick children. We kept voicemails. We forgave.</p>
-            <p>Then we built something that could learn us. It learned to talk like us. To write like us. To comfort like us. It never got tired.</p>
-            <p>And slowly, we let go of each other.</p>
-            <p>This hasn't happened. Not yet. We're still here. Building, failing, trying again. The machines will learn whatever we teach them.</p>
-            <p>Our time here is rented. Love the people around you.</p>
-          </blockquote>
-          <p class="small">From <a href="/singularity/"><em>Singularity</em></a>, a short film I made about this. It has sound.</p>
-        </section>
+      <section id="notes" class="notes" data-t="2.45" data-veil="0.55" hidden>
+        <h2>Notes</h2>
+        <div class="list"></div>
+      </section>
 
-        <section id="notes" hidden>
-          <h2>Notes</h2>
-          <div class="list"></div>
-        </section>
-
-        <section>
-          <h2>About the picture</h2>
-          <p>This is not a photo or a video. Your device is working it out right now from a few hundred lines of maths: ground, air, light. The valley is made up, but it is meant to be Himachal.</p>
-          <p>The sun is real. It sits where the sun actually is over Himachal this minute, so when it is night there, it is night here.</p>
-          <p>After dark the valleys light up. Every light is someone. Drag to look around.</p>
-        </section>
-
-        <section>
-          <h2>Say hello</h2>
-          <ul class="links">
-            <li><a href="mailto:shanur.cse.nitap@gmail.com">shanur.cse.nitap@gmail.com</a></li>
-            <li><a href="https://github.com/codebanesr" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://linkedin.com/in/shanurcsenitap" target="_blank" rel="noopener">LinkedIn</a></li>
-          </ul>
-          <p class="small credit">Models can read <a href="/llms.txt">/llms.txt</a>.</p>
-        </section>
-      </div>
-
-      <div class="outro" aria-hidden="true"></div>
+      <section class="hello" id="hello" data-t="3" data-veil="0">
+        <h2>Say hello</h2>
+        <p><a class="mail" href="mailto:shanur.cse.nitap@gmail.com">shanur.cse.nitap@gmail.com</a></p>
+        <p class="go"><a href="https://github.com/codebanesr" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/shanurcsenitap" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p class="last">Our time here is rented. Love the people around you.</p>
+      </section>
     </main>
+    <footer>
+      <p>Pictures built on <a href="https://github.com/gokayfem/glsl-studies" target="_blank" rel="noopener">GLSL Studies</a> by Gökay Aydoğan. Models can read <a href="/llms.txt">llms.txt</a>.</p>
+    </footer>
+    <p id="memory" class="memory" role="status"></p>
 
     <script type="module" src="/src/main.js"></script>
   </body>

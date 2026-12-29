@@ -4,3 +4,6 @@ vendor
 audio-src
 .claude
 .DS_Store
+build
+private
+.taste-skill
