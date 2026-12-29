@@ -36,6 +36,28 @@ export function createNight(canvas, { still = false } = {}) {
     await Promise.all([1, 2, 3, 4].map(() => lane(() => first.shift())));
     await Promise.all([1, 2, 3, 4].map(() => lane(() => near()[0])));
   }
+  // when the page comes to rest on a big sharp screen, fetch the large version of what is showing
+  const fine = !light && !still && !navigator.connection?.saveData;
+  const sharp = new Map();
+  let shown = [], rest = 0;
+  async function settle() {
+    if (scale < 1) { const was = scale; scale = 1; size(); scale = was; }
+    if (!fine || Math.max(canvas.width, canvas.height) < 1700 || !shown.length) return;
+    const at = t, d = dir, [lo, hi, k] = shown;
+    const get = async (i) => {
+      if (sharp.has(d + i)) return sharp.get(d + i);
+      const img = new Image(); img.src = `/night/${d}-large/${String(i).padStart(2, '0')}.avif`;
+      await img.decode();
+      sharp.set(d + i, img);
+      if (sharp.size > 6) sharp.delete(sharp.keys().next().value);
+      return img;
+    };
+    try {
+      const one = await get(lo), two = k > 0.002 && await get(hi);
+      if (at !== t || d !== dir) return;
+      cover(one, 1); if (two) cover(two, k);
+    } catch { /* the ordinary version is already there */ }
+  }
   const cover = (img, a) => {
     const w = canvas.width, h = canvas.height, s = Math.max(w / img.naturalWidth, h / img.naturalHeight), W = img.naturalWidth * s, H = img.naturalHeight * s;
     ctx.globalAlpha = a; ctx.drawImage(img, (w - W) / 2, (h - H) / 2, W, H);
@@ -50,13 +72,14 @@ export function createNight(canvas, { still = false } = {}) {
     k = Math.min(Math.max(k, 0), 1);
     const key = `${lo} ${hi} ${k.toFixed(3)} ${canvas.width} ${canvas.height}`;
     if (key === drawn) return;
-    drawn = key;
+    drawn = key; shown = [lo, hi, k];
+    clearTimeout(rest); rest = setTimeout(settle, 140);
     cover(set[lo].img, 1);
     if (k > 0.002) cover(set[hi].img, k);
     canvas.classList.add('on');
   }
   function size() {
-    const r = Math.min(devicePixelRatio || 1, 1.5, 1920 / Math.max(innerWidth, innerHeight)) * scale, w = Math.round(innerWidth * r), h = Math.round(canvas.clientHeight * r);
+    const r = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(innerWidth, innerHeight)) * scale, w = Math.round(innerWidth * r), h = Math.round(canvas.clientHeight * r);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; drawn = ''; }
     const d = innerHeight > innerWidth ? 'tall' : 'wide';
     if (d !== dir) { dir = d; set = {}; fill(d); }

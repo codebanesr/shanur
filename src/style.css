@@ -16,6 +16,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sky { position: fixed; inset: 0; height: 100lvh; z-index: -1; }
 .sky canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
 .sky canvas.on { opacity: 1; }
+.floor { position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgb(9 12 24 / .22) 62%, rgb(9 12 24 / .52)); opacity: 0; }
 .veil { position: absolute; inset: 0; background: var(--night); opacity: 0; }
 
 .top { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); font-size: 17px; font-weight: 500; }
@@ -36,7 +37,6 @@ p { text-wrap: pretty; }
 
 /* dusk */
 .opening { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(40px, 8vh, 84px); }
-.opening::before { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(9 12 24 / .5)); z-index: -1; }
 .opening h1 { font-size: clamp(56px, 12.4vw, 208px); line-height: .9; letter-spacing: -.04em; margin-left: -.045em; }
 .opening > p { max-width: 24em; margin-top: clamp(20px, 3vh, 32px); font-size: clamp(20px, 1.75vw, 26px); line-height: 1.38; }
 .opening .go { margin-top: 26px; font-size: 18px; max-width: none; }
@@ -77,11 +77,16 @@ p { text-wrap: pretty; }
 
 /* morning */
 .hello { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding-bottom: 48px; }
-.hello::before { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(9 12 24 / .55)); z-index: -1; }
 .hello h2 { font-size: clamp(64px, 13vw, 220px); line-height: .9; letter-spacing: -.04em; margin-left: -.04em; }
 .hello .mail { font-size: clamp(21px, 2.8vw, 42px); font-weight: 500; letter-spacing: -.012em; overflow-wrap: anywhere; }
 .hello .last { margin-top: clamp(20px, 5vh, 56px); font-size: 21px; }
-footer { padding: 22px var(--pad) 28px; font-size: 16px; color: var(--soft); background: rgb(9 12 24 / .55); }
+footer { padding: 22px var(--pad) 28px; font-size: 16px; color: var(--soft); }
+
+/* words leave before they reach the menu */
+@supports (animation-timeline: view()) {
+  .thinking > *, .matters > *, .made h2, .made li, .hello > * { animation: leave linear both; animation-timeline: view(block 84px 0px); animation-range: exit -30px exit 70%; }
+  @keyframes leave { to { opacity: 0; } }
+}
 
 @media (max-width: 860px) {
   body { font-size: 18px; }
