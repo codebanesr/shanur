@@ -21,11 +21,15 @@ async function choose() {
   };
   const [w, h] = tall ? [1080, 1920] : [1920, 1080];
   const big = Math.min(screen.width, screen.height) * devicePixelRatio > 760 && !navigator.connection?.saveData;
-  if (big && await smooth(type.av1, w, h, 7e5)) return `${dir}-1080.av1.mp4`;
-  if (big && await smooth(type.h264, w, h, 2.4e6)) return `${dir}-1080.mp4`;
-  return `${dir}-720.mp4`;                      // plays on anything
+  const list = [`${dir}-720.mp4`, '/film/wide-720.mp4'];                  // these play on anything
+  if (big && await smooth(type.h264, w, h, 2.4e6)) list.unshift(`${dir}-1080.mp4`);
+  if (big && await smooth(type.av1, w, h, 7e5)) list.unshift(`${dir}-1080.av1.mp4`);
+  return [...new Set(list)];
 }
-const picked = choose();
+// The address is set as soon as it is known, so that a press of the button can start the film at once:
+// browsers only allow sound in direct answer to a press.
+let files = [];
+const ready = choose().then((list) => { files = list; video.src = files.shift(); });
 
 // ---------------------------------------------------------------- the words
 const lines = LINES.map(([id, from, to]) => ({ id, from, to, el: $(`[data-line="${id}"]`), on: false }));
@@ -75,12 +79,18 @@ function wake() {
   if (!video.paused) idle = setTimeout(() => body.classList.add('idle'), 2400);
 }
 async function begin(at = 0) {
-  if (!video.src) { video.src = await picked; }
+  if (!video.src) await ready;
   started = true;
+  if (at || video.ended) video.currentTime = at;
+  const go = video.play();
   body.classList.add('playing');
   $('.title').classList.remove('on');
-  if (at || video.ended) video.currentTime = at;
-  try { await video.play(); } catch { /* the browser wants another tap: the Play button is there */ }
+  try { await go; } catch (e) {
+    if (e.name !== 'NotAllowedError') return;      // a missing file is dealt with below
+    started = false;                               // the browser wants a press on this page first
+    body.classList.remove('playing');
+    $('.title').classList.add('on');
+  }
 }
 const toggle = () => { if (!started || video.ended) begin(); else if (video.paused) video.play(); else video.pause(); };
 const seek = (t) => { video.currentTime = Math.min(Math.max(t, 0), video.duration || FILM_END); show(); wake(); };
@@ -93,16 +103,15 @@ const here = () => { clearTimeout(slow); waiting.classList.remove('on'); body.cl
 video.addEventListener('seeked', () => { here(); show(); });
 video.addEventListener('waiting', () => { clearTimeout(slow); slow = setTimeout(() => waiting.classList.add('on'), 500); });
 video.addEventListener('playing', here);
-video.addEventListener('error', () => {
-  if (!video.src.endsWith('-720.mp4')) {        // this browser promised more than it could do
-    const t = video.currentTime;
-    video.src = `${innerHeight > innerWidth ? '/film/tall' : '/film/wide'}-720.mp4`;
-    video.currentTime = t; video.play().catch(() => {});
-  } else { waiting.textContent = 'The film could not be loaded. Check your connection and reload.'; waiting.classList.add('on'); }
+video.addEventListener('error', () => {              // missing, or more than this browser can really play: try the next
+  const t = video.currentTime, next = files.shift();
+  if (!next) { waiting.textContent = 'The film could not be loaded. Check your connection and reload.'; waiting.classList.add('on'); return; }
+  video.src = next;
+  if (started) { if (t) video.currentTime = t; video.play().catch(() => {}); }
 });
 
 $('.begin').addEventListener('click', () => begin());
-$('.begin').addEventListener('pointerenter', async () => { if (!video.src) { video.preload = 'auto'; video.src = await picked; } }, { once: true });
+$('.begin').addEventListener('pointerenter', () => { video.preload = 'auto'; }, { once: true });
 $('.again').addEventListener('click', () => begin());
 playBtn.addEventListener('click', toggle);
 const setSound = (m) => { video.muted = m; soundBtn.textContent = m ? 'Sound off' : 'Sound on'; };
@@ -128,5 +137,6 @@ addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- after the film, the valley can be touched
 touchLights({ surface: $('.stage'), note: $('.memory'), when: () => video.ended });
 
+if (location.hash === '#play') { history.replaceState(null, '', location.pathname); begin(); }   // from the home page's button
 const at = new URLSearchParams(location.search).get('t');     // /singularity/?t=48 opens there, for checking a moment
 if (at !== null) { setSound(true); begin(+at).then(() => { if (new URLSearchParams(location.search).has('hold')) video.pause(); }); }

@@ -4,7 +4,7 @@ Likes problems. Lives in New Delhi. Studying behavioural psychology, language mo
 
 Helped make OpenChat, Copilot (formerly OpenCopilot) and Terminator.
 
-Made a short film, Singularity, about a lit window, a voicemail, and the machine that learned it. Its last line: "Our time here is rented. Love the people around you."
+Made a short film, Singularity, about a woman, a voicemail from her mother, and a machine that learns the voice. Its last line: "Our time here is rented. Love the people around you."
 
 ## Links
 - https://shanur.xyz/singularity/

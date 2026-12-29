@@ -21,6 +21,7 @@ a { color: inherit; }
 .begin { margin-top: 28px; padding: 15px 26px; border-radius: 10px; background: var(--ink); color: #0a0d16; font-size: 17px; font-weight: 600; transition: background .2s; }
 .begin:hover { background: var(--lamp); }
 
+.script { pointer-events: none; }
 /* one place to read: low, centred, out of the picture's way */
 .line { position: absolute; left: var(--pad); right: var(--pad); bottom: max(11svh, 78px); margin-inline: auto; max-width: 26em; text-align: center; text-wrap: balance;
   font-size: clamp(23px, 2.7vw, 42px); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; text-shadow: 0 0 28px rgb(0 0 0 / .7), 0 1px 3px rgb(0 0 0 / .5);
