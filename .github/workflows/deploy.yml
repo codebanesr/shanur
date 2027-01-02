@@ -1,0 +1,42 @@
+name: Deploy
+# Builds the site and sends it to the Cloudflare Pages project `shanur-xyz`, which serves shanur.xyz.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check the build before it goes out
+        run: |
+          for page in index.html singularity/index.html family/index.html family/sealed.json film/wide-1080.mp4; do
+            test -s "dist/$page" || { echo "::error::dist/$page is missing"; exit 1; }
+          done
+          # Cloudflare Pages refuses any file over 25 MiB
+          big=$(find dist -type f -size +26214400c)
+          test -z "$big" || { echo "::error::Over 25 MiB: $big"; exit 1; }
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=shanur-xyz --branch=main
